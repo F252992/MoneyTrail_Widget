@@ -4,68 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#E4F5FB">
 <title>MoneyTrail</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-maskable-512.png">
 <script>
-  // The app address is kept on this phone only. It is never part of this public page.
-  const KEY = "moneytrail-url";
-  const valid = u => /^https:\/\/script\.google\.com\/[^\s]+\/exec$/.test(u);
-  const load = () => { try { return localStorage.getItem(KEY) || ""; } catch { return ""; } };
-  const params = new URLSearchParams(location.search);
+  // If you ever make a new deployment with a different address, change it here.
+  const APP_URL = "https://script.google.com/macros/s/AKfycbxp6pT-qhVVE9ptRBENbXI4ofLEx_M3pKxUTlCHrncybHSuF6qPMhdbsrJ6D6HKXnu50w/exec";
   // Opened from the home screen icon: go straight to the app.
-  if (params.has("go") && valid(load())) location.replace(load());
+  if (new URLSearchParams(location.search).has("go")) location.replace(APP_URL);
 </script>
 <style>
   body { margin: 0; min-height: 100vh; box-sizing: border-box; padding: 32px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #E4F5FB; color: #0B4A45; font: 16px/1.5 system-ui, sans-serif; text-align: center; }
   img { width: 128px; height: 128px; }
   h1 { margin: 16px 0 8px; font-size: 28px; }
-  form, #ready { width: 100%; max-width: 360px; }
-  label { display: block; margin-bottom: 8px; }
-  input { width: 100%; box-sizing: border-box; padding: 14px; font-size: 16px; border: 1px solid #5B8F8A; border-radius: 12px; background: #fff; color: #0B4A45; }
-  button, .open { display: block; width: 100%; box-sizing: border-box; margin-top: 12px; padding: 14px; border: 0; border-radius: 24px; background: #0B7465; color: #fff; font: 600 16px system-ui, sans-serif; text-decoration: none; }
-  button.plain { background: none; color: #0B7465; }
-  #error { min-height: 24px; margin: 8px 0 0; color: #A3261B; }
-  [hidden] { display: none; }
+  p { max-width: 360px; margin: 0 0 12px; }
+  a { display: block; width: 100%; max-width: 360px; box-sizing: border-box; margin-top: 12px; padding: 14px; border-radius: 24px; background: #0B7465; color: #fff; font-weight: 600; text-decoration: none; }
 </style>
 </head>
 <body>
 <img src="icon-512.png" alt="">
 <h1>MoneyTrail</h1>
-<form id="setup" hidden>
-  <label for="url">Paste your web app address (ends in /exec)</label>
-  <input id="url" type="url" autocomplete="off" required>
-  <p id="error" role="alert"></p>
-  <button>Save on this phone</button>
-</form>
-<div id="ready" hidden>
-  <p>Saved. In Chrome, open the ⋮ menu and tap <b>Add to Home screen</b>.</p>
-  <a class="open" id="open">Open MoneyTrail</a>
-  <button class="plain" id="change" type="button">Change address</button>
-</div>
+<p>To add the icon to your phone:</p>
+<p><b>Android (Chrome):</b> open the ⋮ menu, then tap <b>Add to Home screen</b>.</p>
+<p><b>iPhone (Safari):</b> tap Share, then <b>Add to Home Screen</b>.</p>
+<a id="open">Open MoneyTrail</a>
 <script>
-  const $ = id => document.getElementById(id);
-  function show(edit) {
-    const url = load(), ready = valid(url) && !edit;
-    $("setup").hidden = ready; $("ready").hidden = !ready;
-    if (ready) {
-      $("open").href = url;
-      // A shortcut made from this page then also goes straight to the app.
-      history.replaceState(null, "", "?go=1");
-    } else $("url").value = url;
-  }
-  $("setup").addEventListener("submit", e => {
-    e.preventDefault();
-    const url = $("url").value.trim();
-    if (!valid(url)) { $("error").textContent = "That should start with https://script.google.com/ and end in /exec."; return; }
-    try { localStorage.setItem(KEY, url); } catch { $("error").textContent = "Chrome is blocking storage here. Try outside Incognito."; return; }
-    $("error").textContent = ""; show();
-  });
-  $("change").addEventListener("click", () => show(true));
-  show();
+  document.getElementById("open").href = APP_URL;
+  // A shortcut made from this page then also goes straight to the app.
+  if (!new URLSearchParams(location.search).has("go")) history.replaceState(null, "", "?go=1");
 </script>
 </body>
 </html>
