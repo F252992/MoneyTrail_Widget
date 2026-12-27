@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#E4F5FB">
+<meta name="apple-mobile-web-app-title" content="MoneyTrail">
+<title>Add MoneyTrail</title>
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icon-maskable-512.png">
+<script>
+// For iPhones and iPads: their icon can only come from a page like this one (other devices add
+// MoneyTrail from Chrome's own menu). This page doesn't hold the app's address: MoneyTrail's Settings
+// menu passes it after "#", which a browser never sends. The icon made here carries it, with "?go=1":
+// that opens the app straight away. Only a Google web app address is accepted; nothing is saved.
+var Icon = (function () {
+  var OK = /^https:\/\/script\.google\.com\/(?:macros|a\/macros\/[\w.-]+|a\/[\w.-]+\/macros)\/s\/[\w-]{20,}\/(?:exec|dev)$/;
+  var app = location.hash.slice(1), nav = performance.getEntriesByType('navigation')[0];
+  if (!OK.test(app)) app = '';
+  var iphone = !!(window.CSS && CSS.supports && CSS.supports('-webkit-touch-callout', 'none'));
+  var opened = !nav || nav.type === 'navigate';   // not a refresh or Back: those show the steps again
+  if (app && opened && new URLSearchParams(location.search).has('go')) { location.replace(app); return { leaving: true }; }
+  if (app && iphone) history.replaceState(null, '', location.pathname + '?go=1#' + app);
+  return { app: iphone ? app : '' };
+})();
+</script>
+<style>
+  :root { --bg: #E4F5FB; --ink: #0B4A45; --go: #0B7465; --link: #0B5E52; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; padding: max(32px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); display: flex; align-items: center; justify-content: center; background: var(--bg); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; }
+  main { width: 100%; max-width: 360px; text-align: center; }
+  img { display: block; width: 104px; height: 104px; margin: 0 auto; }
+  h1 { margin: 16px 0 6px; font-size: 1.5625rem; line-height: 1.2; text-wrap: balance; }
+  p { margin: 0 0 18px; }
+  .btn { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 8px 22px; border: 2px solid var(--go); border-radius: 26px; color: var(--link); font-weight: 600; text-decoration: none; }
+  a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .card { padding: 14px 16px; border-radius: 14px; background: #fff; text-align: left; }
+  .last { margin: 14px 0 0; }
+  .steps { margin: 0 0 20px; padding: 0; list-style: none; counter-reset: s; text-align: left; }
+  .steps li { counter-increment: s; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: #fff; }
+  .steps li + li { margin-top: 8px; }
+  .steps li::before { content: counter(s); flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--go); color: #fff; font-weight: 700; line-height: 28px; text-align: center; }
+</style>
+</head>
+<body>
+<main id="add" hidden>
+  <img src="icon-512.png" alt="">
+  <h1>Add MoneyTrail to your <span id="kind">iPhone</span></h1>
+  <p>You get an icon on your home screen that opens the app. Do this in Safari.</p>
+  <ol class="steps">
+    <li><span>Tap <b>Share</b>. If you don’t see it, tap <b>•••</b> first.</span></li>
+    <li><span>Tap <b>Add to Home Screen</b>.</span></li>
+    <li><span>If you see <b>Open as Web App</b>, turn it off, so MoneyTrail opens in Safari, where you are already signed in.</span></li>
+    <li><span>Tap <b>Add</b>.</span></li>
+  </ol>
+  <a class="btn" id="open">Open MoneyTrail now</a>
+</main>
+<main id="start" hidden>
+  <img src="icon-512.png" alt="">
+  <h1>Start from MoneyTrail</h1>
+  <p>This page only works when you open it from the app.</p>
+  <div class="card">In MoneyTrail, press <b>⚙️</b>, then <b>Add to phone or desktop</b>.</div>
+  <p class="last">Did your MoneyTrail icon bring you here? Remove that icon and add it again from the app.</p>
+</main>
+<script>
+if (!Icon.leaving) {
+  if (!/iPhone|iPod/.test(navigator.userAgent)) document.getElementById('kind').textContent = 'iPad';
+  document.getElementById('open').href = Icon.app || '#';
+  document.getElementById(Icon.app ? 'add' : 'start').hidden = false;
+}
+</script>
+</body>
+</html>
